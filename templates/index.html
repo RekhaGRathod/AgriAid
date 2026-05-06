@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri Aid | Precision Agriculture Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>Agri Aid</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" onclick="showSection('dashboard')">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li onclick="showSection('crop-rec')">
+                    <i class="fas fa-leaf"></i>
+                    <span>Crop Rec</span>
+                </li>
+                <li onclick="showSection('fert-rec')">
+                    <i class="fas fa-flask"></i>
+                    <span>Fertilizer</span>
+                </li>
+                <li onclick="showSection('price-pred')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Price Prediction</span>
+                </li>
+                <li onclick="showSection('chatbot')">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Krushi Talk</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header>
+                <h1>Welcome back, <span class="accent">Farmer</span></h1>
+                <div class="weather-widget" id="weather-widget">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span>28°C | Bengaluru</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="active">
+                <div class="grid">
+                    <div class="card glass">
+                        <h3>Quick Recommendations</h3>
+                        <p>Get instant insights based on your soil health.</p>
+                        <button class="btn primary" onclick="showSection('crop-rec')">Get Started</button>
+                    </div>
+                    <div class="card glass">
+                        <h3>Market Trends</h3>
+                        <p>Track wholesale prices of 23+ commodities.</p>
+                        <button class="btn secondary" onclick="showSection('price-pred')">View Trends</button>
+                    </div>
+                    <div class="card glass wide">
+                        <h3>Agricultural News</h3>
+                        <div class="news-list">
+                            <div class="news-item">New government subsidy for organic fertilizers announced.</div>
+                            <div class="news-item">Predicting a strong monsoon season for North India.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other sections hidden by default -->
+            <section id="crop-rec" class="hidden">
+                <div class="card glass form-card">
+                    <h2>Crop Recommendation</h2>
+                    <form id="cropForm">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Nitrogen (N)</label>
+                                <input type="number" name="N" placeholder="e.g. 50">
+                            </div>
+                            <div class="input-group">
+                                <label>Phosphorus (P)</label>
+                                <input type="number" name="P" placeholder="e.g. 40">
+                            </div>
+                            <div class="input-group">
+                                <label>Potassium (K)</label>
+                                <input type="number" name="K" placeholder="e.g. 30">
+                            </div>
+                            <div class="input-group">
+                                <label>pH Level</label>
+                                <input type="number" step="0.1" name="ph" placeholder="e.g. 6.5">
+                            </div>
+                            <div class="input-group">
+                                <label>Rainfall (mm)</label>
+                                <input type="number" name="rainfall" placeholder="e.g. 200">
+                            </div>
+                            <div class="input-group">
+                                <label>Temperature (°C)</label>
+                                <input type="number" name="temperature" placeholder="e.g. 25">
+                            </div>
+                            <div class="input-group">
+                                <label>Humidity (%)</label>
+                                <input type="number" name="humidity" placeholder="e.g. 70">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn primary full">Recommend Best Crop</button>
+                    </form>
+                    <div id="cropResult" class="result"></div>
+                </div>
+            </section>
+
+            <!-- Similar cards for Fert-Rec and Price-Pred... -->
+            <section id="fert-rec" class="hidden">
+                 <div class="card glass form-card">
+                    <h2>Fertilizer Recommendation</h2>
+                    <form id="fertForm">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Nitrogen (N)</label>
+                                <input type="number" name="Nitrogen" placeholder="e.g. 50">
+                            </div>
+                            <div class="input-group">
+                                <label>Phosphorus (P)</label>
+                                <input type="number" name="Phosphorous" placeholder="e.g. 40">
+                            </div>
+                            <div class="input-group">
+                                <label>Potassium (K)</label>
+                                <input type="number" name="Potassium" placeholder="e.g. 30">
+                            </div>
+                            <div class="input-group">
+                                <label>Temperature (°C)</label>
+                                <input type="number" name="Temperature" placeholder="e.g. 25">
+                            </div>
+                            <div class="input-group">
+                                <label>Humidity (%)</label>
+                                <input type="number" name="Humidity" placeholder="e.g. 70">
+                            </div>
+                            <div class="input-group">
+                                <label>Moisture (%)</label>
+                                <input type="number" name="Moisture" placeholder="e.g. 45">
+                            </div>
+                            <div class="input-group">
+                                <label>Soil Type</label>
+                                <select name="soil_type">
+                                    <option value="Sandy">Sandy</option>
+                                    <option value="Loamy">Loamy</option>
+                                    <option value="Black">Black</option>
+                                    <option value="Red">Red</option>
+                                    <option value="Clayey">Clayey</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Crop Type</label>
+                                <select name="crop_type">
+                                    <option value="Maize">Maize</option>
+                                    <option value="Sugarcane">Sugarcane</option>
+                                    <option value="Cotton">Cotton</option>
+                                    <option value="Wheat">Wheat</option>
+                                    <option value="Paddy">Paddy</option>
+                                    <option value="Barley">Barley</option>
+                                    <option value="Oil seeds">Oil seeds</option>
+                                    <option value="Pulses">Pulses</option>
+                                    <option value="Ground Nuts">Ground Nuts</option>
+                                    <option value="Tobacco">Tobacco</option>
+                                    <option value="Millets">Millets</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn primary full">Recommend Fertilizer</button>
+                    </form>
+                    <div id="fertResult" class="result"></div>
+                 </div>
+            </section>
+
+            <section id="price-pred" class="hidden">
+                 <div class="card glass form-card">
+                    <h2>Price Prediction</h2>
+                    <p>Select a crop to predict its wholesale price trends for the coming months.</p>
+                    <div class="input-group">
+                        <select id="cropSelect">
+                            <option value="Arhar">Arhar</option>
+                            <option value="Bajra">Bajra</option>
+                            <option value="Barley">Barley</option>
+                            <option value="Copra">Copra</option>
+                            <option value="Cotton">Cotton</option>
+                            <option value="Gram">Gram</option>
+                            <option value="Groundnut">Groundnut</option>
+                            <option value="Jowar">Jowar</option>
+                            <option value="Jute">Jute</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Masoor">Masoor</option>
+                            <option value="Moong">Moong</option>
+                            <option value="Niger">Niger</option>
+                            <option value="Paddy">Paddy</option>
+                            <option value="Ragi">Ragi</option>
+                            <option value="Rape">Rape</option>
+                            <option value="Safflower">Safflower</option>
+                            <option value="Sesamum">Sesamum</option>
+                            <option value="Soyabean">Soyabean</option>
+                            <option value="Sugarcane">Sugarcane</option>
+                            <option value="Sunflower">Sunflower</option>
+                            <option value="Urad">Urad</option>
+                            <option value="Wheat">Wheat</option>
+                        </select>
+                    </div>
+                    <button onclick="predictPrice()" class="btn primary">Predict Trends</button>
+                    <canvas id="priceChart"></canvas>
+                 </div>
+            </section>
+
+            <section id="chatbot" class="hidden">
+                <div class="card glass chat-card">
+                    <div id="chatWindow" class="chat-window">
+                        <div class="msg bot">Hello! I am Krushi Talk. How can I help you today?</div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Ask me about crops, weather, or fertilizers...">
+                        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

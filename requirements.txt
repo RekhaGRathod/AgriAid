@@ -1,0 +1,7 @@
+flask
+pandas
+numpy
+scikit-learn
+google-generativeai
+requests
+python-dotenv
