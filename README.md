@@ -75,8 +75,4 @@ python app.py
 Visit `http://127.0.0.1:5000` in your web browser.
 
 ---
-
-## Project Credits
-- **Developed by**: Pranoti Prabhakar Patil & Nayana J
-- **Guided by**: Prof. Shradha Naik
-- **Institution**: B.M.S College of Engineering, Bengaluru
+Rekha Rathod (AI/ML)
